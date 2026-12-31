@@ -42,7 +42,7 @@ export function LoginScreen({
               className="h-11 w-11 shrink-0 rounded-full object-cover"
             />
           ) : (
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-strong text-on-brand">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-strong text-white">
               <ShieldCheck size={20} strokeWidth={2} aria-hidden="true" />
             </span>
           )}

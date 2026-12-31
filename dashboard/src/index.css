@@ -1,43 +1,41 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 @theme {
   --font-sans: "Roboto", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --font-serif: "Nunito", "Roboto", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --color-paper: #070a12;
-  --color-surface: #0e1424;
-  --color-surface-2: #141c30;
-  --color-ink: #eef3ff;
-  --color-ink-2: #dbe6ff;
-  --color-text: #e6ecfb;
-  --color-muted: #a4b0d0;
-  --color-faint: #93a0c2;
-  --color-line: #23304c;
-  --color-line-strong: #3a4d74;
-  --color-copper: #00e5ff;
-  --color-copper-bright: #00e5ff;
-  --color-copper-soft: rgba(0, 229, 255, 0.12);
-  --color-brand: #00e5ff;
-  --color-brand-strong: #00d9f5;
-  --color-on-brand: #031018;
-  --color-brand-hover: #6cf0ff;
-  --color-magenta: #ff66dd;
-  --color-verified: #7dff9e;
-  --color-verified-bg: rgba(125, 255, 158, 0.1);
-  --color-warning: #ffd166;
-  --color-warning-bg: rgba(255, 209, 102, 0.12);
-  --color-danger: #ff6b8b;
-  --color-danger-bg: rgba(255, 107, 139, 0.12);
-  --color-draft: #9bbcff;
-  --color-draft-bg: rgba(155, 188, 255, 0.12);
+  --color-paper: #e9e4d8;
+  --color-surface: #f2f1e7;
+  --color-surface-2: #e7e1d4;
+  --color-ink: #141a21;
+  --color-ink-2: #242c34;
+  --color-text: #10161d;
+  --color-muted: #4d565e;
+  --color-faint: #59626a;
+  --color-line: #d6cfc0;
+  --color-line-strong: #bdb4a2;
+  --color-copper: #8a4f21;
+  --color-copper-bright: #ac6a35;
+  --color-copper-soft: #efe1d1;
+  --color-brand: #ac6a35;
+  --color-brand-strong: #9f5c2a;
+  --color-brand-hover: #8e5123;
+  --color-verified: #1c6848;
+  --color-verified-bg: rgba(28, 107, 73, 0.13);
+  --color-warning: #7f520f;
+  --color-warning-bg: #f4e9d2;
+  --color-danger: #9b2424;
+  --color-danger-bg: #f6e1df;
+  --color-draft: #455c6d;
+  --color-draft-bg: rgba(69, 92, 109, 0.14);
 
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 20px;
   --radius-xl: 24px;
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5), 0 8px 24px -12px rgba(0, 0, 0, 0.75);
-  --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.5), 0 20px 44px -20px rgba(0, 0, 0, 0.85);
+  --shadow-sm: 0 1px 2px rgba(21, 20, 16, 0.05), 0 5px 14px -8px rgba(21, 20, 16, 0.14);
+  --shadow-md: 0 2px 4px rgba(21, 20, 16, 0.05), 0 16px 34px -18px rgba(21, 20, 16, 0.22);
 }
 
 @layer base {
@@ -46,7 +44,7 @@
   }
 
   html {
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   body {
@@ -59,7 +57,7 @@
   }
 
   ::selection {
-    background: rgba(0, 229, 255, 0.28);
+    background: rgba(172, 106, 53, 0.28);
     color: var(--color-text);
   }
 
