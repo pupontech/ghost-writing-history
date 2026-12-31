@@ -1,0 +1,10 @@
+node_modules/
+dashboard/node_modules/
+.wrangler/
+.dev.vars*
+*.secret
+.env
+dashboard/.env
+.npm-cache/
+dashboard/.npm-cache/
+dashboard/dist/

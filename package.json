@@ -1,0 +1,14 @@
+{
+  "name": "ghost-writing-history",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node test.mjs && node test-admin.mjs",
+    "build:dashboard": "npm --prefix dashboard run build && node build-admin-page.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "wrangler": "^4.177.0"
+  }
+}

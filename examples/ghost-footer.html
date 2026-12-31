@@ -1,0 +1,20 @@
+<script>
+(async () => {
+  const content = document.querySelector('article.post .gh-content');
+  const id = document.querySelector('[data-post-id]')?.dataset.postId;
+  if (!content || !/^[a-f0-9]{24}$/.test(id)) return;
+  const base = 'https://your-worker.your-subdomain.workers.dev';
+  const response = await fetch(base + '/summary/' + id, { referrerPolicy: 'no-referrer' });
+  if (!response.ok) return;
+  const { count, words } = await response.json();
+  const link = document.createElement('a');
+  link.href = base + '/verify/' + id;
+  link.textContent =
+    'Writing history · ' + count + (count === 1 ? ' version' : ' versions') +
+    ' · ~' + words.toLocaleString() + ' words';
+  const p = document.createElement('p');
+  p.style.cssText = 'margin:2rem 0;font-size:.9em';
+  p.append(link);
+  content.append(p);
+})().catch(() => {});
+</script>

@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Roboto", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Nunito", "Roboto", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-paper: #e9e4d8;
+  --color-surface: #f2f1e7;
+  --color-surface-2: #e7e1d4;
+  --color-ink: #141a21;
+  --color-ink-2: #242c34;
+  --color-text: #10161d;
+  --color-muted: #4d565e;
+  --color-faint: #59626a;
+  --color-line: #d6cfc0;
+  --color-line-strong: #bdb4a2;
+  --color-copper: #8a4f21;
+  --color-copper-bright: #ac6a35;
+  --color-copper-soft: #efe1d1;
+  --color-brand: #ac6a35;
+  --color-brand-strong: #9f5c2a;
+  --color-brand-hover: #8e5123;
+  --color-verified: #1c6848;
+  --color-verified-bg: rgba(28, 107, 73, 0.13);
+  --color-warning: #7f520f;
+  --color-warning-bg: #f4e9d2;
+  --color-danger: #9b2424;
+  --color-danger-bg: #f6e1df;
+  --color-draft: #455c6d;
+  --color-draft-bg: rgba(69, 92, 109, 0.14);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+
+  --shadow-sm: 0 1px 2px rgba(21, 20, 16, 0.05), 0 5px 14px -8px rgba(21, 20, 16, 0.14);
+  --shadow-md: 0 2px 4px rgba(21, 20, 16, 0.05), 0 16px 34px -18px rgba(21, 20, 16, 0.22);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-paper);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgba(172, 106, 53, 0.28);
+    color: var(--color-text);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  button,
+  input,
+  select {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

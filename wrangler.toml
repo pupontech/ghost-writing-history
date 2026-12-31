@@ -1,0 +1,21 @@
+name = "writing-history"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[observability]
+enabled = false
+
+[vars]
+GHOST_URL = "https://your-ghost-site.example"
+PUBLIC_BASE_URL = "https://writing-history.your-subdomain.workers.dev"
+SITE_URL = "https://your-ghost-site.example"
+SITE_NAME = "Your Site"
+SITE_TAGLINE = "Writing provenance you can verify"
+LOGO_URL = ""
+PUBLIC_KEY_JWK = "REPLACE_WITH_PUBLIC_KEY_JWK"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "writing-history"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
