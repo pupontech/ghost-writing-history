@@ -112,7 +112,7 @@ export function Dashboard({
                 className="h-11 w-11 shrink-0 rounded-full object-cover"
               />
             ) : (
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-strong text-white">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-strong text-on-brand">
                 <ShieldCheck size={20} strokeWidth={2} aria-hidden="true" />
               </span>
             )}
@@ -147,8 +147,7 @@ export function Dashboard({
               Current draft
             </h1>
             <p className="mt-2 max-w-[64ch] text-[16px] leading-7 text-muted">
-              The most recently edited Ghost draft and the signed revision history behind it.
-              Older posts are not listed.
+              The newest Ghost draft and its signed revision history. Older posts stay off this page.
             </p>
           </div>
           <div className="flex shrink-0 items-center gap-3">
@@ -177,11 +176,10 @@ export function Dashboard({
               </div>
               <div>
                 <div className="font-serif text-[22px] font-semibold text-text">
-                  No current draft in Ghost
+                  No draft in Ghost
                 </div>
                 <p className="mx-auto mt-1.5 max-w-[50ch] text-[15px] leading-6 text-muted">
-                  Open or start a draft in Ghost, then refresh. The latest draft will appear here
-                  with its recorded writing history.
+                  Start or open a draft in Ghost, then refresh. The newest draft shows up here with its history.
                 </p>
               </div>
               <Button variant="secondary" size="sm" onClick={onRefresh} disabled={refreshing}>
@@ -249,7 +247,7 @@ export function Dashboard({
                   </>
                 ) : (
                   <>
-                    <dd className="mt-1 text-[23px] font-semibold leading-none text-muted">—</dd>
+                    <dd className="mt-1 text-[23px] font-semibold leading-none text-muted">None</dd>
                     <p className="mt-2 text-[12px] leading-4 text-muted">No revisions yet</p>
                   </>
                 )}
@@ -309,7 +307,7 @@ export function Dashboard({
                       After publishing
                     </dd>
                     <p className="mt-1.5 text-[12px] leading-4 text-muted">
-                      History stays private while it is a draft
+                      History stays private until the draft is published
                     </p>
                   </>
                 )}
@@ -328,8 +326,7 @@ export function Dashboard({
         )}
 
         <p className="mx-auto mt-6 max-w-[64ch] text-center text-[13px] leading-5 text-muted">
-          Writing history is process evidence, not proof of authorship. A verified chain means the
-          stored signatures check out and the live public post matches the latest fingerprint.
+          Writing history shows when Ghost saved each version. It does not prove who wrote the text. A verified chain means the signatures check out and the live public post matches the latest fingerprint.
         </p>
       </main>
     </div>

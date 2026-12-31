@@ -77,82 +77,64 @@ export const MAT_DUGGAN_POST_URL = 'https://matduggan.com/how-can-i-prove-this-w
 export const MAT_DUGGAN_REPO_URL = 'https://gitlab.com/matdevdug/minimal-ghost-theme/-/tree/main/provenance-worker';
 
 const styles = `
+
 :root{
-  color-scheme:light dark;
-  --bg:#e9e4d8;
-  --panel:#f2f1e7;
-  --soft:rgba(0,0,0,.04);
-  --text:rgba(3,9,17,.92);
-  --muted:rgba(5,5,5,.7);
-  --faint:#565750;
-  --line:rgba(0,0,0,.12);
-  --line-strong:rgba(0,0,0,.24);
-  --accent:#ac6a35;
-  --accent-btn:#9a5725;
-  --accent-btn-hover:#82491f;
-  --accent-text:#82491f;
-  --accent-soft:rgba(172,106,53,.14);
-  --verified:#1c6848;
-  --verified-bg:rgba(28,107,73,.13);
+  color-scheme:dark;
+  --bg:#070a12;
+  --panel:#0e1424;
+  --panel-2:#141c30;
+  --text:#eef3ff;
+  --muted:#a4b0d0;
+  --faint:#93a0c2;
+  --line:#23304c;
+  --line-strong:#3a4d74;
+  --cyan:#00e5ff;
+  --cyan-soft:rgba(0,229,255,.12);
+  --magenta:#ff66dd;
+  --magenta-soft:rgba(255,102,221,.1);
+  --on-neon:#031018;
+  --verified:#7dff9e;
+  --verified-bg:rgba(125,255,158,.1);
   --heading:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
   --body:"Roboto",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
   --radius-sm:8px;
   --radius-md:12px;
   --radius-lg:20px;
 }
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#22221e;
-    --panel:#2b2b28;
-    --soft:rgba(255,255,255,.05);
-    --text:rgba(255,255,255,.9);
-    --muted:rgba(255,255,255,.66);
-    --faint:rgba(255,255,255,.58);
-    --line:rgba(255,255,255,.14);
-    --line-strong:rgba(255,255,255,.26);
-    --accent:#d18a50;
-    --accent-btn:#9a5725;
-    --accent-btn-hover:#82491f;
-    --accent-text:#e2a368;
-    --accent-soft:rgba(172,106,53,.24);
-    --verified:#8adcb4;
-    --verified-bg:rgba(138,220,180,.14);
-  }
-}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:18px;line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-::selection{background:rgba(172,106,53,.28);color:var(--text)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+::selection{background:rgba(0,229,255,.28);color:var(--text)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 a{color:inherit}
-.site-head{width:100%}
-.head-inner{max-width:1188px;margin:0 auto;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.site-head{width:100%;border-bottom:1px solid var(--line);background:var(--bg)}
+.head-inner{max-width:1188px;margin:0 auto;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .brand{display:flex;align-items:center;gap:12px;min-width:0;text-decoration:none}
-.brand-logo{width:44px;height:44px;border-radius:100%;object-fit:cover;flex:none;display:block}
-.brand-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:100%;background:var(--accent);color:#fafafa;flex:none}
+.brand-logo{width:44px;height:44px;border-radius:100%;object-fit:cover;flex:none;display:block;box-shadow:0 0 0 1px var(--line-strong)}
+.brand-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:100%;background:var(--cyan-soft);color:var(--cyan);border:1px solid rgba(0,229,255,.4);flex:none}
 .brand-text{display:flex;flex-direction:column;min-width:0}
-.brand-name{font-family:var(--heading);font-size:18px;font-weight:600;line-height:1.3;color:var(--text)}
+.brand-name{font-family:var(--heading);font-size:18px;font-weight:700;line-height:1.3;color:var(--text)}
 .brand-tagline{font-family:var(--body);font-size:14px;line-height:1.4;color:var(--muted);white-space:nowrap}
-.head-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:0 22px;border-radius:var(--radius-md);background:var(--accent-btn);color:#fafafa;font-family:var(--body);font-size:16px;font-weight:600;line-height:1;text-decoration:none;white-space:nowrap;transition:background .15s ease}
-.head-link:hover{background:var(--accent-btn-hover)}
-main{max-width:1188px;margin:0 auto;padding:12px 24px 56px}
-.intro{padding:20px 0 0}
-.intro h1{font-family:var(--heading);font-size:40px;font-weight:600;line-height:1.125;letter-spacing:-.02em;color:var(--text);margin:0}
-.intro p{margin:12px 0 0;max-width:66ch;font-size:18px;line-height:1.75;color:var(--muted)}
-.thanks{margin-top:28px;border:1px solid rgba(172,106,53,.4);border-radius:var(--radius-lg);background:var(--accent-soft);padding:28px 32px}
+.head-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 20px;border-radius:var(--radius-md);background:var(--cyan);color:var(--on-neon);font-family:var(--body);font-size:15px;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap;box-shadow:0 0 22px rgba(0,229,255,.22);transition:background .15s ease,box-shadow .15s ease}
+.head-link:hover{background:#6cf0ff;box-shadow:0 0 30px rgba(0,229,255,.35)}
+main{max-width:1188px;margin:0 auto;padding:28px 24px 56px}
+.intro{padding:12px 0 0}
+.intro h1{font-family:var(--heading);font-size:42px;font-weight:800;line-height:1.1;letter-spacing:-.02em;color:var(--text);margin:0}
+.intro p{margin:12px 0 0;max-width:64ch;font-size:18px;line-height:1.75;color:var(--muted)}
+.thanks{margin-top:28px;border:1px solid rgba(255,102,221,.42);border-radius:var(--radius-lg);background:var(--magenta-soft);padding:28px 32px;box-shadow:0 0 42px -24px rgba(255,102,221,.55)}
 .thanks-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.thanks-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:9999px;background:var(--panel);color:var(--accent);border:1px solid rgba(172,106,53,.3);flex:none}
-.thanks h2{margin:0;font-family:var(--heading);font-size:32px;font-weight:600;line-height:1.2;letter-spacing:-.02em;color:var(--text)}
+.thanks-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:9999px;background:var(--bg);color:var(--magenta);border:1px solid rgba(255,102,221,.45);flex:none}
+.thanks h2{margin:0;font-family:var(--heading);font-size:32px;font-weight:800;line-height:1.2;letter-spacing:-.02em;color:var(--text)}
 .thanks p{margin:12px 0 0;max-width:72ch;font-size:16px;line-height:1.7;color:var(--text)}
-.thanks code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.thanks code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--bg);border:1px solid var(--line-strong);border-radius:6px;padding:1px 6px;color:var(--cyan)}
 .thanks-links{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
-.thanks-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 18px;border-radius:var(--radius-md);background:var(--accent-btn);color:#fafafa;font-family:var(--body);font-size:15px;font-weight:600;line-height:1;text-decoration:none;transition:background .15s ease}
-.thanks-btn:hover{background:var(--accent-btn-hover)}
-.thanks-link{display:inline-flex;align-items:center;gap:6px;font-family:var(--body);font-size:15px;font-weight:500;color:var(--accent-text);text-underline-offset:4px;text-decoration-color:rgba(172,106,53,.35)}
-.thanks-link:hover{text-decoration-color:var(--accent-text)}
+.thanks-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 18px;border-radius:var(--radius-md);background:var(--magenta);color:var(--on-neon);font-family:var(--body);font-size:15px;font-weight:700;line-height:1;text-decoration:none;box-shadow:0 0 22px rgba(255,102,221,.22);transition:background .15s ease,box-shadow .15s ease}
+.thanks-btn:hover{background:#ff8be8;box-shadow:0 0 30px rgba(255,102,221,.36)}
+.thanks-link{display:inline-flex;align-items:center;gap:6px;font-family:var(--body);font-size:15px;font-weight:600;color:var(--cyan);text-underline-offset:4px;text-decoration-color:rgba(0,229,255,.4)}
+.thanks-link:hover{text-decoration-color:var(--cyan)}
 .ledger{margin:28px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden}
 .ledger>div{background:var(--panel);padding:20px 24px}
 .ledger dt{font-family:var(--body);font-size:14px;font-weight:500;color:var(--muted)}
-.ledger dd{margin:8px 0 0;font-family:var(--heading);font-size:30px;font-weight:600;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--text)}
+.ledger dd{margin:8px 0 0;font-family:var(--heading);font-size:30px;font-weight:800;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--text)}
 .ledger dd.ok{color:var(--verified)}
 .ledger p{margin:8px 0 0;font-size:14px;line-height:1.45;color:var(--muted)}
 .register{margin-top:28px;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--panel);overflow:hidden}
@@ -160,34 +142,34 @@ main{max-width:1188px;margin:0 auto;padding:12px 24px 56px}
 .entry:last-child{border-bottom:0}
 .entry-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
 .entry-main{min-width:0}
-.entry h2{margin:0;font-family:var(--heading);font-size:20px;font-weight:600;line-height:1.4;letter-spacing:-.01em;color:var(--text)}
+.entry h2{margin:0;font-family:var(--heading);font-size:20px;font-weight:700;line-height:1.4;letter-spacing:-.01em;color:var(--text)}
 .entry h2 a{text-decoration:none;display:inline-flex;align-items:flex-start;gap:6px}
-.entry h2 a:hover{color:var(--accent-text);text-decoration:underline;text-decoration-color:rgba(172,106,53,.4);text-underline-offset:4px}
+.entry h2 a:hover{color:var(--cyan);text-decoration:underline;text-decoration-color:rgba(0,229,255,.45);text-underline-offset:4px}
 .entry h2 svg{margin-top:4px;flex:none;color:var(--faint)}
 .meta{margin:8px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;font-family:var(--body);font-size:14px;line-height:1.5;color:var(--muted);font-variant-numeric:tabular-nums}
 .dot{color:var(--faint)}
-.chip{display:inline-flex;align-items:center;gap:6px;flex:none;border:1px solid rgba(28,107,73,.25);background:var(--verified-bg);color:var(--verified);border-radius:9999px;padding:6px 12px;font-family:var(--body);font-size:13px;font-weight:500;line-height:1;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;flex:none;border:1px solid rgba(125,255,158,.4);background:var(--verified-bg);color:var(--verified);border-radius:9999px;padding:6px 12px;font-family:var(--body);font-size:13px;font-weight:600;line-height:1;white-space:nowrap}
 .actions{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
-.actions a{display:inline-flex;align-items:center;gap:6px;font-family:var(--body);font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:4px}
-.actions .proof{color:var(--accent-text);text-decoration-color:rgba(172,106,53,.35)}
-.actions .proof:hover{text-decoration-color:var(--accent-text)}
+.actions a{display:inline-flex;align-items:center;gap:6px;font-family:var(--body);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.actions .proof{color:var(--cyan);text-decoration-color:rgba(0,229,255,.4)}
+.actions .proof:hover{text-decoration-color:var(--cyan)}
 .actions .log{color:var(--muted);text-decoration-color:var(--line-strong)}
 .actions .log:hover{color:var(--text);text-decoration-color:var(--faint)}
 .empty{margin-top:28px;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--panel);padding:56px 24px;text-align:center}
-.empty-icon{display:grid;place-items:center;width:48px;height:48px;margin:0 auto;border:1px solid var(--line);border-radius:9999px;background:var(--soft);color:var(--muted)}
-.empty h2{margin:16px 0 0;font-family:var(--heading);font-size:24px;font-weight:600;line-height:1.3;color:var(--text)}
+.empty-icon{display:grid;place-items:center;width:48px;height:48px;margin:0 auto;border:1px solid rgba(0,229,255,.35);border-radius:9999px;background:var(--cyan-soft);color:var(--cyan)}
+.empty h2{margin:16px 0 0;font-family:var(--heading);font-size:24px;font-weight:800;line-height:1.3;color:var(--text)}
 .empty p{margin:8px auto 0;max-width:52ch;font-size:16px;line-height:1.7;color:var(--muted)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin-top:22px;min-height:44px;padding:0 18px;border:0;border-radius:var(--radius-md);background:var(--accent-btn);color:#fafafa;font-family:var(--body);font-size:15px;font-weight:600;line-height:1;text-decoration:none;transition:background .15s ease}
-.btn:hover{background:var(--accent-btn-hover)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin-top:22px;min-height:44px;padding:0 18px;border:0;border-radius:var(--radius-md);background:var(--cyan);color:var(--on-neon);font-family:var(--body);font-size:15px;font-weight:700;line-height:1;text-decoration:none;box-shadow:0 0 22px rgba(0,229,255,.22);transition:background .15s ease,box-shadow .15s ease}
+.btn:hover{background:#6cf0ff;box-shadow:0 0 30px rgba(0,229,255,.35)}
 .foot{margin:28px auto 0;max-width:66ch;text-align:center;font-family:var(--body);font-size:14px;line-height:1.6;color:var(--muted)}
-.foot a{color:var(--accent-text);text-underline-offset:4px;text-decoration-color:rgba(172,106,53,.35)}
-.foot a:hover{text-decoration-color:var(--accent-text)}
+.foot a{color:var(--cyan);text-underline-offset:4px;text-decoration-color:rgba(0,229,255,.4)}
+.foot a:hover{text-decoration-color:var(--cyan)}
 @media (max-width:700px){
-  .head-inner{padding:20px 16px 0}
-  .brand-logo{width:40px;height:40px}
+  .head-inner{padding:18px 16px}
+  .brand-logo,.brand-mark{width:40px;height:40px}
   .brand-tagline{display:none}
   .head-link{min-height:40px;padding:0 14px;font-size:14px}
-  main{padding:12px 16px 40px}
+  main{padding:20px 16px 40px}
   .intro h1{font-size:32px}
   .thanks{padding:22px 18px}
   .thanks h2{font-size:26px}
@@ -281,8 +263,8 @@ export function renderPublicPage(register, site = DEFAULT_SITE) {
       ? `<section class="register" aria-label="Verified articles">${posts.map(renderEntry).join('')}</section>`
       : `<section class="empty" aria-label="Verified articles">
   <div class="empty-icon">${emptyIcon}</div>
-  <h2>No verified writing histories yet</h2>
-  <p>When a public article has recorded and signed revision history that matches the live Ghost post, it will appear here. Check back after the next article is saved and published.</p>
+  <h2>No verified posts yet</h2>
+  <p>Save a draft after the webhooks are installed, then publish it. Its proof will show up here.</p>
   <a class="btn" href="${esc(site.siteUrl)}/">Read ${esc(site.name)} ${arrowIcon}</a>
 </section>`;
 
@@ -291,21 +273,21 @@ export function renderPublicPage(register, site = DEFAULT_SITE) {
     <span class="thanks-mark">${heartIcon}</span>
     <h2>A huge thank you to Mat Duggan</h2>
   </div>
-  <p>This writing-history system is based on Mat Duggan’s original provenance-log idea and implementation: hash-chained, Ed25519-signed snapshots of Ghost saves, published for anyone to verify. His essay on proving a post wasn’t written by an LLM inspired this project, and his <code>provenance-worker</code> code is the reference we adapted.</p>
+  <p>This project builds on Mat Duggan’s writing provenance work: hashed, signed snapshots of Ghost saves, published for anyone to check. His post on proving a piece wasn’t written by an LLM started this, and his <code>provenance-worker</code> repo is the code it adapted.</p>
   <div class="thanks-links">
     <a class="thanks-btn" href="${MAT_DUGGAN_POST_URL}" target="_blank" rel="noreferrer">Read Mat Duggan’s post ${arrowIcon}</a>
-    <a class="thanks-link" href="${MAT_DUGGAN_REPO_URL}" target="_blank" rel="noreferrer">View his provenance-worker repo on GitLab ${arrowIcon}</a>
+    <a class="thanks-link" href="${MAT_DUGGAN_REPO_URL}" target="_blank" rel="noreferrer">His provenance-worker repo ${arrowIcon}</a>
   </div>
 </section>`;
 
   const body = `<section class="intro">
   <h1>Verified writing histories</h1>
-  <p>Published articles whose signed revision history checks out against the live Ghost post. Each entry links to its public proof page and signed JSON log.</p>
+  <p>Published articles with a signed record of their edits. Every entry matches the live Ghost post.</p>
 </section>
 ${thanks}
 ${ledger}
 ${content}
-<p class="foot">Writing history is process evidence, not proof of authorship. A verified entry means the stored Ed25519 signatures and hash links check out and the live public post matches the latest fingerprint. <a href="${esc(site.siteUrl)}/">${esc(site.name)}</a></p>`;
+<p class="foot">Writing history shows how a post was saved over time. It is not proof of who wrote it. A verified entry means the signatures check out and the live post matches the latest fingerprint. <a href="${esc(site.siteUrl)}/">${esc(site.name)}</a></p>`;
 
   return layout({ title: `Verified writing histories · ${site.name}`, body }, site);
 }
@@ -314,7 +296,7 @@ function renderErrorPage(site = DEFAULT_SITE) {
   const body = `<section class="empty" aria-label="Register unavailable">
   <div class="empty-icon">${emptyIcon}</div>
   <h2>Register unavailable</h2>
-  <p>The verified writing-history register could not be loaded right now. Please try again shortly.</p>
+  <p>The register could not load right now. Try again in a moment.</p>
   <a class="btn" href="${esc(site.siteUrl)}/">Back to ${esc(site.name)} ${arrowIcon}</a>
 </section>`;
   return layout({ title: 'Register unavailable', body }, site);

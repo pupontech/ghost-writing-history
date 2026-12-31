@@ -183,7 +183,7 @@ publicData = await (await call('/public.json')).json();
 assert.equal(publicData.summary.verifiedPosts, 0);
 const publicHtmlAfterMismatch = await (await call('/public')).text();
 assert.ok(!publicHtmlAfterMismatch.includes('Published verified post'));
-assert.ok(publicHtmlAfterMismatch.includes('No verified writing histories yet'));
+assert.ok(publicHtmlAfterMismatch.includes('No verified posts yet'));
 
 // Restore content, then tamper with stored chain
 posts.get('b'.repeat(24)).lexical = lexical('first published words');

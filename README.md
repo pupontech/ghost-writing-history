@@ -13,7 +13,7 @@ and his [`provenance-worker`](https://gitlab.com/matdevdug/minimal-ghost-theme/-
 
 - Records every distinct draft/published version Ghost saves: hash, word count, timestamp,
   previous hash, entry hash, and Ed25519 signature.
-- Stores **no article text** in D1 — only fingerprints, counts, timestamps, and signatures.
+- Stores **no article text** in D1. Only fingerprints, counts, timestamps, and signatures are stored.
 - Public endpoints only work for posts that are currently published, public, have recorded
   history, pass chain/signature verification, and still match the live Ghost Lexical content.
 - Draft history stays private behind the admin token until the post is published publicly.
@@ -70,9 +70,9 @@ Prerequisites: Node.js 22+, a Cloudflare account, Wrangler authenticated
 
 4. **Configure site values**
    Edit `[vars]` in `wrangler.toml`:
-   - `GHOST_URL` — your Ghost site origin
-   - `PUBLIC_BASE_URL` — the deployed Worker origin (used for proof/log links)
-   - `SITE_URL`, `SITE_NAME`, `SITE_TAGLINE`, `LOGO_URL` — branding for public pages/admin header
+   - `GHOST_URL`: your Ghost site origin
+   - `PUBLIC_BASE_URL`: the deployed Worker origin (used for proof/log links)
+   - `SITE_URL`, `SITE_NAME`, `SITE_TAGLINE`, `LOGO_URL`: branding for public pages/admin header
 
    For the dashboard header branding, copy `dashboard/.env.example` to
    `dashboard/.env`, edit the values, then rebuild:
@@ -108,16 +108,16 @@ Prerequisites: Node.js 22+, a Cloudflare account, Wrangler authenticated
 
 ## Routes
 
-- `POST /hook/<WEBHOOK_TOKEN>` — Ghost webhook receiver
-- `GET /admin` — owner dashboard (login token = `ADMIN_TOKEN`)
-- `GET /admin/api/posts` — latest draft status (Bearer `ADMIN_TOKEN`)
-- `GET /admin/api/posts/<post-id>` — revision detail for one post (Bearer `ADMIN_TOKEN`)
-- `GET /public` — public register of verified published articles
-- `GET /public.json` — same data as JSON
-- `GET /verify/<post-id>` — public proof page
-- `GET /log/<post-id>` — signed history JSON
-- `GET /summary/<post-id>` — `{ "count", "words" }` for the article footer
-- `GET /healthz` — health check
+- `POST /hook/<WEBHOOK_TOKEN>`: Ghost webhook receiver
+- `GET /admin`: owner dashboard (login token = `ADMIN_TOKEN`)
+- `GET /admin/api/posts`: latest draft status (Bearer `ADMIN_TOKEN`)
+- `GET /admin/api/posts/<post-id>`: revision detail for one post (Bearer `ADMIN_TOKEN`)
+- `GET /public`: public register of verified published articles
+- `GET /public.json`: same data as JSON
+- `GET /verify/<post-id>`: public proof page
+- `GET /log/<post-id>`: signed history JSON
+- `GET /summary/<post-id>`: `{ "count", "words" }` for the article footer
+- `GET /healthz`: health check
 
 ## Tests
 
@@ -143,10 +143,10 @@ responses. No network or real credentials required.
 
 ## Attribution
 
-Huge thank-you to **Mat Duggan**:
+Huge thank you to Mat Duggan:
 - Post: https://matduggan.com/how-can-i-prove-this-wasnt-written-by-an-llm/
 - Code: https://gitlab.com/matdevdug/minimal-ghost-theme/-/tree/main/provenance-worker
 
 ## License
 
-MIT — see `LICENSE`.
+MIT. See `LICENSE`.

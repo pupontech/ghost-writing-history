@@ -57,27 +57,28 @@ async function read(env,id,mode) {
   }
   if(previous!==last.hash || n!==last.n) return missing();
   const verifyCss = `
-:root{color-scheme:light dark;--bg:#e9e4d8;--panel:#f2f1e7;--text:rgba(3,9,17,.92);--muted:rgba(5,5,5,.68);--line:rgba(0,0,0,.12);--accent:#ac6a35;--accent-btn:#9a5725;--accent-btn-hover:#82491f;--accent-text:#82491f;--chip:#1c6848;--chipbg:rgba(28,107,73,.13);--heading:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;--body:"Roboto",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
-@media (prefers-color-scheme:dark){:root{--bg:#22221e;--panel:#2b2b28;--text:rgba(255,255,255,.9);--muted:rgba(255,255,255,.66);--line:rgba(255,255,255,.14);--accent:#d18a50;--accent-btn:#9a5725;--accent-btn-hover:#82491f;--accent-text:#e2a368;--chip:#8adcb4;--chipbg:rgba(138,220,180,.14)}}
+:root{color-scheme:dark;--bg:#070a12;--panel:#0e1424;--panel-2:#141c30;--text:#eef3ff;--muted:#a4b0d0;--faint:#93a0c2;--line:#23304c;--line-strong:#3a4d74;--cyan:#00e5ff;--cyan-soft:rgba(0,229,255,.12);--magenta:#ff66dd;--on-neon:#031018;--verified:#7dff9e;--verified-bg:rgba(125,255,158,.1);--heading:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;--body:"Roboto",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
-a{color:var(--accent-text);text-underline-offset:4px;text-decoration-color:rgba(172,106,53,.35)}
-a:hover{text-decoration-color:var(--accent-text)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.head{max-width:840px;margin:0 auto;padding:24px 20px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+::selection{background:rgba(0,229,255,.28);color:var(--text)}
+a{color:var(--cyan);text-underline-offset:4px;text-decoration-color:rgba(0,229,255,.4)}
+a:hover{text-decoration-color:var(--cyan)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.head{max-width:840px;margin:0 auto;padding:20px 20px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
-.brand img,.brand-mark{width:44px;height:44px;border-radius:100%;object-fit:cover;display:block}
-.brand-mark{display:grid;place-items:center;background:var(--accent-btn);color:#fafafa;flex:none}
-.brand strong{font-family:var(--heading);font-size:18px;font-weight:600;line-height:1.3;display:block}
+.brand img,.brand-mark{width:44px;height:44px;border-radius:100%;object-fit:cover;display:block;flex:none}
+.brand img{box-shadow:0 0 0 1px var(--line-strong)}
+.brand-mark{display:grid;place-items:center;background:var(--cyan-soft);color:var(--cyan);border:1px solid rgba(0,229,255,.4)}
+.brand strong{font-family:var(--heading);font-size:18px;font-weight:700;line-height:1.3;display:block}
 .brand small{font-size:14px;color:var(--muted);display:block;line-height:1.4}
-.head-link{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--accent-btn);color:#fafafa;font-size:15px;font-weight:600;text-decoration:none}
-.head-link:hover{background:var(--accent-btn-hover)}
+.head-link{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--cyan);color:var(--on-neon);font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 0 22px rgba(0,229,255,.22)}
+.head-link:hover{background:#6cf0ff}
 main{max-width:840px;margin:0 auto;padding:28px 20px 56px}
-h1{font-family:var(--heading);font-size:38px;font-weight:600;line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
-h2{font-family:var(--heading);font-size:24px;font-weight:600;line-height:1.3;letter-spacing:-.01em;margin:32px 0 12px}
+h1{font-family:var(--heading);font-size:38px;font-weight:800;line-height:1.12;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-family:var(--heading);font-size:24px;font-weight:800;line-height:1.3;letter-spacing:-.01em;margin:32px 0 12px}
 p{margin:0 0 14px;max-width:68ch}
 .lede{color:var(--muted);display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-.badge{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(28,107,73,.25);background:var(--chipbg);color:var(--chip);border-radius:9999px;padding:6px 12px;font-size:13px;font-weight:500;line-height:1}
+.badge{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(125,255,158,.4);background:var(--verified-bg);color:var(--verified);border-radius:9999px;padding:6px 12px;font-size:13px;font-weight:600;line-height:1}
 .panel{margin-top:4px;border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:18px 22px}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th{font-size:13px;font-weight:500;color:var(--muted);text-align:left}
@@ -85,9 +86,9 @@ td,th{border-bottom:1px solid var(--line);padding:10px 12px 10px 0}
 td:last-child,th:last-child{padding-right:0}
 tr:last-child td{border-bottom:0}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
-.actions{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0 0;font-size:15px;font-weight:500}
+.actions{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0 0;font-size:15px;font-weight:600}
 .credit{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;line-height:1.65;color:var(--muted)}
-@media(max-width:600px){h1{font-size:30px}main{padding:20px 16px 40px}.head{padding:20px 16px 0}.brand small{display:none}.panel{padding:14px;overflow-x:auto}}
+@media(max-width:600px){h1{font-size:30px}main{padding:20px 16px 40px}.head{padding:18px 16px 0}.brand small{display:none}.panel{padding:14px;overflow-x:auto}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms !important}}`;
 
   const siteName = env.SITE_NAME || 'Your Site';
@@ -111,13 +112,13 @@ tr:last-child td{border-bottom:0}
 <main>
  <h1>Writing history</h1>
  <p class="lede"><span class="badge">${check} Verified</span> <span>${n} signed ${n===1?'version':'versions'} · ${Number(last.words).toLocaleString('en-US')} words (approx.)</span></p>
- <p>The signatures check out and the latest fingerprint matches the published post. This shows when Ghost saved distinct versions. It cannot establish who wrote them or whether AI was involved.</p>
+ <p>The signatures check out and this page matches the live post. The table shows when Ghost saved each version. It does not show who wrote the text or whether AI was involved.</p>
  <div class="actions"><a href="/log/${id}">Download signed history (JSON)</a><a href="${escHtml(articleHref)}">← Back to article</a></div>
  <h2>Recorded versions</h2>
  <div class="panel"><table><thead><tr><th>Version</th><th>Recorded (UTC)</th><th>Words</th></tr></thead><tbody>
  ${results.reverse().map(r=>`<tr><td class="num">#${r.n}</td><td class="num">${new Date(r.saved).toISOString().slice(0,19).replace('T',' ')}</td><td class="num">${Number(r.words).toLocaleString('en-US')}</td></tr>`).join('')}
  </tbody></table></div>
- <p class="credit">With a huge thank you to <a href="https://matduggan.com/how-can-i-prove-this-wasnt-written-by-an-llm/">Mat Duggan</a> — this system follows his original writing-provenance idea; see his <a href="https://gitlab.com/matdevdug/minimal-ghost-theme/-/tree/main/provenance-worker">provenance-worker repo</a>.</p>
+ <p class="credit">With a huge thank you to <a href="https://matduggan.com/how-can-i-prove-this-wasnt-written-by-an-llm/">Mat Duggan</a>. This project follows his original writing provenance idea; see his <a href="https://gitlab.com/matdevdug/minimal-ghost-theme/-/tree/main/provenance-worker">provenance-worker repo</a>.</p>
 </main></body></html>`;
   return new Response(page,
   {headers:{...headers,'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline' https://fonts.bunny.net; font-src https://fonts.bunny.net; img-src 'self' data: https:; base-uri 'none'; frame-ancestors 'none'"}});

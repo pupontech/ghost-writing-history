@@ -42,7 +42,7 @@ export function LoginScreen({
               className="h-11 w-11 shrink-0 rounded-full object-cover"
             />
           ) : (
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-strong text-white">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-strong text-on-brand">
               <ShieldCheck size={20} strokeWidth={2} aria-hidden="true" />
             </span>
           )}
@@ -58,7 +58,7 @@ export function LoginScreen({
               Writing history register
             </h1>
             <p className="mt-3 max-w-[48ch] text-[16px] leading-7 text-muted">
-              Owner access to the signed revision history of the current draft.
+              Owner sign in for the current draft's writing history.
             </p>
 
             <form
@@ -114,7 +114,7 @@ export function LoginScreen({
               </Button>
 
               <p className="mt-4 text-[13px] leading-5 text-muted">
-                Kept only in this browser tab. You can change it later by updating the Worker’s{' '}
+                Stored in this tab only. Change it later by updating the Worker’s{' '}
                 <span className="font-medium text-text">ADMIN_TOKEN</span> secret.
               </p>
             </form>
@@ -122,7 +122,7 @@ export function LoginScreen({
         </main>
 
         <footer className="text-[14px] text-muted">
-          Writing history is process evidence, not proof of authorship.
+          Writing history shows when Ghost saved each version. It does not prove who wrote the text.
         </footer>
       </div>
     </div>
